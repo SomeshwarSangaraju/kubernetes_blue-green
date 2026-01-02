@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployemnt
+metadata:
+  name: blue-green
+  labels:
+    purpose: blue-green
+    project: roboshop
+    color: green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      purpose: blue-green
+      project: roboshop
+      color: green
+  template:
+    metadata:
+      labels:
+        purpose: blue-green
+        project: roboshop
+        color: green
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.29-trixie
+        imagePullPolicy: Always
